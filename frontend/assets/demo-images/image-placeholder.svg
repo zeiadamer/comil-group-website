@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <rect width="600" height="420" rx="24" fill="#f1f5f9"/>
+  <rect x="190" y="95" width="220" height="170" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="5"/>
+  <circle cx="260" cy="155" r="28" fill="#cbd5e1"/>
+  <path d="M210 235l65-65 45 45 30-30 40 50H210z" fill="#94a3b8"/>
+  <text x="300" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#475569">Image Preview</text>
+  <text x="300" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">Demo Portfolio Asset</text>
+</svg>

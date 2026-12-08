@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.venv/
+venv/
+env/
+/staticfiles/
+/media/
+.DS_Store
+*.log
+.idea/
+.vscode/
+# Local tunnel executable
+cloudflared.exe
+cloudflared.exe.exe
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary files
+*.tmp
+*.bak
+Thumbs.db
+# Private company Excel data
+/excel_files/
+# Private product catalog data
+/store/fixtures/catalog.json
+/store/fixtures/catalog.json
+/catalog_work/
+# Private company assets
+/frontend/assets/images/brands/
+/frontend/assets/images/clients/
+/frontend/assets/images/products/
+/frontend/assets/images/sectors/
+# Private company files and assets
+/config/cutlery-import.zip
+/frontend/assets/images/

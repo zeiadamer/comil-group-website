@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ product.name_en }}{% if product.brand %} — {{ product.brand }}{% endif %} | Comil Group</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Comil Group">
+  <meta property="og:title" content="{{ product.name_en }}{% if product.brand %} — {{ product.brand }}{% endif %}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  {% if image %}<meta property="og:image" content="{{ image }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{ ld_json|safe }}</script>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.5}
+    header{background:#0b1329;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:800;letter-spacing:.3px}
+    main{max-width:960px;margin:24px auto;padding:0 16px}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;display:grid;gap:24px;grid-template-columns:1fr}
+    @media(min-width:720px){.card{grid-template-columns:360px 1fr}}
+    .pic{background:#f8fafc;border-radius:10px;display:flex;align-items:center;justify-content:center;min-height:260px;padding:12px}
+    .pic img{max-width:100%;max-height:340px;object-fit:contain}
+    h1{margin:0 0 4px;font-size:24px}.ar{direction:rtl;font-size:18px;color:#334155;margin:0 0 12px}
+    .meta{color:#64748b;font-size:14px;margin:0 0 14px}.brand{display:inline-block;background:#fef3c7;color:#92400e;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+    table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}td{border-top:1px solid #e2e8f0;padding:7px 4px}td:first-child{color:#64748b;width:42%}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
+    .primary{background:#d97706;color:#fff}.wa{background:#16a34a;color:#fff}.ghost{background:#fff;color:#0f172a;border:1px solid #cbd5e1}
+  </style>
+</head>
+<body>
+  <header><a href="/products.html">Comil Group</a></header>
+  <main>
+    <article class="card">
+      <div class="pic">{% if image %}<img src="{{ image }}" alt="{{ product.name_en }}">{% endif %}</div>
+      <div>
+        {% if product.brand %}<span class="brand">{{ product.brand }}</span>{% endif %}
+        <h1>{{ product.name_en }}</h1>
+        {% if product.name_ar %}<p class="ar">{{ product.name_ar }}</p>{% endif %}
+        <p class="meta">SKU: {{ product.sku }} · {{ product.category.name_en }}{% if product.category.name_ar %} / {{ product.category.name_ar }}{% endif %}</p>
+        {% if product.short_description_en %}<p>{{ product.short_description_en }}</p>{% endif %}
+        {% if product.short_description_ar %}<p dir="rtl">{{ product.short_description_ar }}</p>{% endif %}
+        {% if specs %}
+        <table>{% for s in specs %}<tr><td>{{ s.label_en }}{% if s.label_ar %} / {{ s.label_ar }}{% endif %}</td><td>{{ s.value_en }}{% if s.value_ar and s.value_ar != s.value_en %} / {{ s.value_ar }}{% endif %}</td></tr>{% endfor %}</table>
+        {% endif %}
+        <div class="btns">
+          <a class="btn primary" href="{{ details_url }}">Request a quotation · اطلب عرض سعر</a>
+          <a class="btn wa" href="{{ wa_link }}" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" href="{{ site_url }}">All products · كل المنتجات</a>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
+  <a href="{% url 'admin:store_product_changelist' %}">Products</a> &rsaquo; Import from Excel
+</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  {% if error %}<div style="background:#fef2f2;color:#7f1d1d;border:1px solid #fecaca;border-inline-start:6px solid #dc2626;padding:14px 16px;margin-bottom:16px;border-radius:6px;white-space:pre-wrap;font-size:14px"><strong>Error:</strong> {{ error }}</div>{% endif %}
+
+  {% if result %}
+    <div style="background:#f0fdf4;color:#14532d;border:1px solid #bbf7d0;border-inline-start:6px solid #16a34a;padding:14px 16px;font-size:15px;margin-bottom:16px;border-radius:6px">
+      <strong>{% if preview %}Preview only - nothing was saved.{% else %}Saved.{% endif %}</strong>
+      <pre style="margin:8px 0 0;white-space:pre-wrap;background:transparent;color:#14532d;font-size:15px;font-family:inherit;padding:0">{{ result }}</pre>
+      <p style="margin:6px 0 0">{{ count }} product(s) found in the file(s).</p>
+    </div>
+  {% endif %}
+  {% if report %}
+    <div style="background:#fffbeb;color:#78350f;border:1px solid #fde68a;border-inline-start:6px solid #d97706;padding:14px 16px;font-size:15px;margin-bottom:16px;border-radius:6px">
+      <strong>Files / sheets that were skipped or need attention:</strong>
+      <ul>{% for line in report %}<li>{{ line }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+  {% if flagged %}
+    <details style="margin-bottom:16px"><summary><strong>{{ flagged_total }} row(s) have a note</strong> (most are just "Arabic name missing" - you can fix them later in Products)</summary>
+      <table style="margin-top:8px"><tr><th>SKU</th><th>Name</th><th>Note</th></tr>
+      {% for r in flagged %}<tr><td>{{ r.sku }}</td><td>{{ r.name_en }}</td><td>{{ r.review_note }}</td></tr>{% endfor %}
+      </table>{% if flagged_total > 40 %}<p>...and {{ flagged_total|add:"-40" }} more.</p>{% endif %}
+    </details>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      <div class="form-row"><label for="files">Excel file(s) (.xlsx):</label>
+        <input type="file" name="files" id="files" accept=".xlsx" multiple required></div>
+      <div class="form-row"><label>Category for each file:</label>
+        <div id="cats" style="flex:1"><span class="help">Choose the file(s) above - a line appears for each one.</span></div></div>
+      <div class="form-row"><label for="preview">Preview only:</label>
+        <input type="checkbox" name="preview" id="preview">
+        <div class="help">Off = the products are added to the site. Tick it only to check a file without saving anything.</div></div>
+    </fieldset>
+    <div class="submit-row"><input type="submit" value="Upload" class="default"></div>
+  </form>
+  <p class="help">Layout: a header row <code>NO | DESCRIPTION | Brand | Code | Images</code> (or no header: number, name, brand, picture) with the pictures inside the sheet. You can select many files at once (hold Ctrl or Shift) and give each its own category. Products that already exist (same code) are updated, not duplicated.</p>
+</div>
+<script>
+document.getElementById("files").addEventListener("change", function () {
+  var box = document.getElementById("cats"); box.innerHTML = "";
+  Array.prototype.forEach.call(this.files, function (f) {
+    var guess = f.name.replace(/\.xlsx$/i, "").replace(/[-_]+/g, " ");
+    var row = document.createElement("div"); row.style.cssText = "margin-bottom:8px";
+    var name = document.createElement("strong"); name.textContent = f.name; name.style.display = "block";
+    var en = document.createElement("input"); en.name = "cat_en"; en.value = guess; en.placeholder = "English"; en.className = "vTextField";
+    var ar = document.createElement("input"); ar.name = "cat_ar"; ar.placeholder = "بالعربي"; ar.dir = "rtl"; ar.className = "vTextField"; ar.style.marginInlineStart = "8px";
+    row.appendChild(name); row.appendChild(en); row.appendChild(ar); box.appendChild(row);
+  });
+});
+</script>
+{% endblock %}
